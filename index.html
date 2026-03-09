@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFlow Airlines | Fly Beyond</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 1. HEADER / NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class='bx bxs-plane-alt'></i>
+                <span>SkyFlow</span>
+            </a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#flights" class="active">Flights</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#manage">Manage Booking</a>
+                <a href="#checkin">Check-in</a>
+                <a href="#services">Travel Services</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="language-selector">
+                    <i class='bx bx-globe'></i>
+                    <span>EN</span>
+                    <i class='bx bx-chevron-down'></i>
+                </div>
+                <a href="#login" class="btn-login"><i class='bx bx-user'></i> Login</a>
+                <button class="hamburger" id="hamburger">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- Background image will be set in CSS or added later via JS -->
+            <img src="assets/hero.png" alt="Airplane window view above clouds" id="hero-img" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Where will you fly next?</h1>
+            <p>Discover the world with unparalleled comfort and premium service.</p>
+            
+            <div class="search-widget" id="flights">
+                <!-- Flight Search Form Tabs -->
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="round-trip">Round trip</button>
+                    <button class="tab-btn" data-tab="one-way">One way</button>
+                    <button class="tab-btn" data-tab="multi-city">Multi city</button>
+                </div>
+                
+                <form class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class='bx bx-map-pin'></i> Origin</label>
+                            <input type="text" placeholder="Where from?" required>
+                        </div>
+                        <button type="button" class="swap-btn"><i class='bx bx-transfer-alt'></i></button>
+                        <div class="form-group">
+                            <label><i class='bx bx-map'></i> Destination</label>
+                            <input type="text" placeholder="Where to?" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class='bx bx-calendar'></i> Departure</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group" id="return-date-group">
+                            <label><i class='bx bx-calendar'></i> Return</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label><i class='bx bx-user'></i> Passengers</label>
+                            <select>
+                                <option>1 Adult</option>
+                                <option>2 Adults</option>
+                                <option>Family</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class='bx bx-chair'></i> Cabin Class</label>
+                            <select>
+                                <option>Economy</option>
+                                <option>Premium Economy</option>
+                                <option>Business</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn-primary search-btn">
+                            Search flights <i class='bx bx-right-arrow-alt'></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FEATURED DESTINATIONS -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Destinations</h2>
+                <p>Explore our most popular routes tailored for your next adventure.</p>
+            </div>
+            
+            <div class="destinations-grid">
+                <!-- Card 1 -->
+                <div class="dest-card">
+                    <div class="card-img-wrapper">
+                        <img src="assets/paris.png" alt="Paris" class="dest-img" data-img="paris">
+                        <div class="price-badge">From $499</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Paris, France</h3>
+                        <p>Round trip | Economy</p>
+                        <a href="#" class="btn-outline">View flights</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="dest-card">
+                    <div class="card-img-wrapper">
+                        <img src="assets/tokyo.png" alt="Tokyo" class="dest-img" data-img="tokyo">
+                        <div class="price-badge">From $799</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Tokyo, Japan</h3>
+                        <p>Round trip | Economy</p>
+                        <a href="#" class="btn-outline">View flights</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="dest-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop" alt="New York">
+                        <div class="price-badge">From $350</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>New York, USA</h3>
+                        <p>Round trip | Economy</p>
+                        <a href="#" class="btn-outline">View flights</a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="dest-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="Dubai">
+                        <div class="price-badge">From $650</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Dubai, UAE</h3>
+                        <p>Round trip | Economy</p>
+                        <a href="#" class="btn-outline">View flights</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRAVEL SERVICES -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Complete Your Journey</h2>
+                <p>Add more to your trip with our partnered travel services.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="icon-box"><i class='bx bx-building-house'></i></div>
+                    <h3>Hotels</h3>
+                    <p>Book a stay with our premium partners.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon-box"><i class='bx bx-car'></i></div>
+                    <h3>Car Rental</h3>
+                    <p>Drive at your own pace at your destination.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon-box"><i class='bx bx-map-alt'></i></div>
+                    <h3>Tours</h3>
+                    <p>Discover local experiences and guided tours.</p>
+                </div>
+                <div class="service-item">
+                    <div class="icon-box"><i class='bx bx-support'></i></div>
+                    <h3>Travel Assistance</h3>
+                    <p>24/7 global support and travel insurance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROMOTIONS SECTION -->
+    <section class="promotions">
+        <div class="container">
+            <h2>Special Offers</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn"><i class='bx bx-chevron-left'></i></button>
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="promo-track">
+                        <div class="promo-slide">
+                            <div class="promo-content">
+                                <h3>Summer Getaway Sale</h3>
+                                <p>Up to 30% off flights to tropical destinations. Book before June 30th.</p>
+                                <a href="#" class="btn-text">Learn more <i class='bx bx-right-arrow-alt'></i></a>
+                            </div>
+                        </div>
+                        <div class="promo-slide">
+                            <div class="promo-content dark-theme">
+                                <h3>Business Class Upgrade</h3>
+                                <p>Experience luxury for less. Upgrade your seat at discounted rates.</p>
+                                <a href="#" class="btn-text">Learn more <i class='bx bx-right-arrow-alt'></i></a>
+                            </div>
+                        </div>
+                        <div class="promo-slide">
+                            <div class="promo-content">
+                                <h3>Family Package Deal</h3>
+                                <p>Kids fly free on select international routes this holiday season.</p>
+                                <a href="#" class="btn-text">Learn more <i class='bx bx-right-arrow-alt'></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next-btn"><i class='bx bx-chevron-right'></i></button>
+            </div>
+            <!-- Carousel indicators -->
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- 6. LOYALTY PROGRAM -->
+    <section class="loyalty">
+        <div class="loyalty-content">
+            <div class="loyalty-icon"><i class='bx bx-crown'></i></div>
+            <h2>SkyMiles Rewards</h2>
+            <p>Earn miles with every flight and everyday purchases. Redeem them for flights, upgrades, and exclusive experiences globally.</p>
+            <ul class="loyalty-benefits">
+                <li><i class='bx bx-check'></i> Priority boarding</li>
+                <li><i class='bx bx-check'></i> Extra baggage allowance</li>
+                <li><i class='bx bx-check'></i> Lounge access</li>
+            </ul>
+            <a href="#" class="btn-primary">Join program</a>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo footer-logo">
+                        <i class='bx bxs-plane-alt'></i>
+                        <span>SkyFlow</span>
+                    </a>
+                    <p>Connecting the world with comfort, reliability, and superior service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>About Us</h4>
+                        <ul>
+                            <li><a href="#">Corporate Information</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Press Room</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Help Center</h4>
+                        <ul>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Baggage Rules</a></li>
+                            <li><a href="#">Special Assistance</a></li>
+                            <li><a href="#">Flight Status</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Terms of Use</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Customer Rights</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SkyFlow Airlines. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Site Map</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
